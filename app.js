@@ -41,13 +41,7 @@ function render(){
  main.innerHTML='<h2>Mes favoris</h2>'+(db.fav.length?'<section>'+db.fav.map(card).join('')+'</section>':empty('Enregistre un examen avec le signet pour le retrouver ici.'))
  return
  }
- const next=[4,5,6].find(i=>db.runs[i])??[4,5,6].find(i=>!db.history.some(h=>h.i===i))??4
- main.innerHTML=`<div class="hero"><div><small>${icon('zap')} Examen blanc 0${next-3}</small>
- <h1>Prêt pour l’examen ?</h1>
- <p>20 questions <b>·</b> 30 min <b>·</b> <span>Tous les chapitres</span></p>
- <button class="primary" onclick="start(${next})">${db.runs[next]?'Reprendre':'Lancer l’examen'} ${icon('arrow-right')}</button></div>
- <img src="runner.svg" alt=""></div>
- <div class="heading"><h2>Les examens</h2><div class="filters">${['Tous','Chapitres','Examens blancs'].map((f,i)=>`<button class="${filter===i?'selected':''}" onclick="filter=${i};render()">${f}</button>`).join('')}</div></div>
+ main.innerHTML=`<div class="heading"><h2>Les examens</h2><div class="filters">${['Tous','Chapitres','Examens blancs'].map((f,i)=>`<button class="${filter===i?'selected':''}" onclick="filter=${i};render()">${f}</button>`).join('')}</div></div>
  <section>${[0,1,2,3,4,5,6].filter(i=>!filter||(filter===1?i<4:i>=4)).map(card).join('')}</section>`
 }
 const empty=t=>`<div class="panel"><p>${t}</p><a class="primary" href="#examens">Voir les examens ${icon('arrow-right')}</a></div>`
