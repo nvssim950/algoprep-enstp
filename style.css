@@ -80,7 +80,7 @@ section{grid-template-columns:1fr 1fr}.tools span{display:none}nav{gap:4px}.hero
 nav{order:3;width:100%;justify-content:space-between;margin-top:13px}
 nav a,.filters button{padding:9px 10px;font-size:13px;gap:5px}nav svg{width:16px;height:16px}
 main{padding-top:22px}.hero{padding:23px;display:block}.hero img{width:42%;bottom:-2%;height:54%;right:-2%}
-.hero p{font-size:14px;max-width:55%;margin-bottom:18px}.hero p b:last-child{display:none}
+.hero p{font-size:14px;max-width:55%;margin-bottom:18px}.hero p b:last-of-type{display:none}
 .hero h1{font-size:clamp(27px,7.4vw,42px);margin-bottom:15px}
 .primary{font-size:14px;padding:14px;gap:8px}
 .heading{align-items:start;flex-direction:column;margin:32px 0 17px;gap:16px}

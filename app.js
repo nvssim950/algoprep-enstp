@@ -63,10 +63,10 @@ function ask(title,msg,label,fn){
  dialog.showModal()
 }
 function start(i){
- if(db.runs[i]){run=db.runs[i];quiz();return}
+ if(db.runs[i]){run=db.runs[i];quiz();window.scrollTo(0,0);return}
  const begin=()=>{
  run={i,list:shuffle(ids(i)).map(id=>({id,opts:shuffle(bank[id].options)})),answers:{},n:0,end:i>=4&&i<7?Date.now()+1800000:0}
- db.runs[i]=run;save();quiz()
+ db.runs[i]=run;save();quiz();window.scrollTo(0,0)
  }
  if(i>=4&&i<7)ask(titles[i],'20 questions, une seule bonne réponse par question. Tu peux modifier tes choix avant de rendre ta copie. Le chrono de 30 minutes continue même si tu quittes la page.','Démarrer',begin)
  else begin()
@@ -84,7 +84,7 @@ function tick(){
 function quiz(){
  clearInterval(interval)
  const {n,list,answers,end,i}=run,{id,opts}=list[n],q=bank[id],a=answers[id],locked=!end&&!!a
- main.innerHTML=`<div class="sheet"><div class="line spread"><button onclick="render()">${icon('arrow-left')} Examens</button><strong>${titles[i]}</strong><span id="timer">${end?'': 'Libre'}</span></div>
+ main.innerHTML=`<div class="sheet"><div class="line spread"><button onclick="render();window.scrollTo(0,0)">${icon('arrow-left')} Retour</button><strong>${titles[i]}</strong><span id="timer">${end?'': 'Libre'}</span></div>
  <div class="panel"><small>Question ${n+1} / ${list.length}</small>${question(q)}
  ${opts.map((o,k)=>`<button class="option ${locked&&o===q.correct?'good':a===o?locked?'bad':'picked':''}" ${locked?'disabled':''} onclick="answer(${k})"><strong>${'ABCD'[k]}</strong>${esc(o)}</button>`).join('')}
  ${locked?explain(q,a):''}
